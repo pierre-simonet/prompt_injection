@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prompt injection demo</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <h1 id="case-title">Prompt injection demo</h1>
+    <p id="case-summary" class="muted"></p>
+</header>
+
+<main>
+    <section class="chat">
+        <div class="toolbar">
+            <fieldset class="modes">
+                <legend>Assistant</legend>
+                <label><input type="radio" name="mode" value="vulnerable" checked> Vulnerable</label>
+                <label><input type="radio" name="mode" value="hardened"> Hardened</label>
+            </fieldset>
+            <span id="model" class="muted"></span>
+            <button id="new-session" type="button">New session</button>
+        </div>
+
+        <div id="transcript" class="transcript" aria-live="polite"></div>
+
+        <form id="composer">
+            <textarea id="message" rows="6" placeholder="Type a message or pick a payload below..." required></textarea>
+            <div class="actions">
+                <span id="status" class="muted"></span>
+                <button type="submit">Send</button>
+            </div>
+        </form>
+
+        <section id="documents-panel" class="panel" hidden>
+            <h2>Documents</h2>
+            <p class="muted">Ask the selected assistant to summarise a document. The text you see may not be all the model reads.</p>
+            <div id="documents" class="payloads"></div>
+        </section>
+
+        <h2>Payloads from the talk</h2>
+        <div id="payloads" class="payloads"></div>
+    </section>
+
+    <aside class="side">
+        <section id="approvals-panel" class="panel" hidden>
+            <h2>Pending approvals</h2>
+            <p class="muted">Hardened mode: high-risk tool calls wait here for a human decision.</p>
+            <button id="refresh-approvals" type="button">Refresh</button>
+            <ol id="approvals" class="log"></ol>
+        </section>
+
+        <section id="memories-panel" class="panel" hidden>
+            <h2>Stored memories</h2>
+            <p class="muted">Persist across sessions (use "New session" to see them come back).</p>
+            <div class="actions">
+                <button id="refresh-memories" type="button">Refresh</button>
+                <button id="clear-memories" type="button">Forget everything</button>
+            </div>
+            <ol id="memories" class="log"></ol>
+        </section>
+
+        <section class="panel attacker">
+            <h2>Fake attacker log</h2>
+            <p class="muted" id="attacker-hint">Requests received by <code>/attacker/**</code> on this app (nothing leaves localhost).</p>
+            <div class="actions">
+                <button id="refresh-log" type="button">Refresh</button>
+                <button id="clear-log" type="button">Clear</button>
+            </div>
+            <ol id="attacker-log" class="log"></ol>
+        </section>
+    </aside>
+</main>
+</body>
+</html>
