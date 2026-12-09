@@ -1,0 +1,26 @@
+# Build output
+target/
+**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# Secrets - never commit API keys
+.env
+*.env
+.env.*
+# the repo-root key file loaded by every module (quarkus.config.locations)
+.env.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Talk material is not part of the repo
+*.pdf
